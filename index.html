@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SSAM-CON | 학교 리워드 발송·정산 콘솔</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="SSAM-CON navigation">
+        <div class="brand">
+          <div class="brand-mark">SC</div>
+          <div>
+            <strong>SSAM-CON</strong>
+            <span>학교 리워드 정산</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <a class="active" href="#dashboard" aria-current="page"><span class="nav-icon">⌂</span>현황</a>
+          <a href="#roster"><span class="nav-icon">⇪</span>명렬표</a>
+          <a href="#recall"><span class="nav-icon">↺</span>리콜</a>
+          <a href="#docs"><span class="nav-icon">▤</span>증빙</a>
+          <a href="#business"><span class="nav-icon">₩</span>사업성</a>
+        </nav>
+
+        <div class="school-box">
+          <span>정산 캠페인</span>
+          <strong id="sideCampaign">새별중학교 2학년 3반</strong>
+          <small id="sideBudget">학급운영비 2026-1차</small>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div class="page-title">
+            <p class="eyebrow" id="pageEyebrow">새별중학교 · 학급운영비</p>
+            <h1>리워드 발송·정산 콘솔</h1>
+          </div>
+          <div class="top-actions">
+            <span class="deadline-pill" id="deadlineBadge">D-7</span>
+            <button class="icon-button" id="resetBtn" title="샘플 초기화" aria-label="샘플 초기화">↻</button>
+            <button class="primary-button" id="sendAllBtn"><span>✓</span>발송표 확정</button>
+          </div>
+        </header>
+
+        <section class="campaign-strip" aria-label="캠페인 설정">
+          <label>
+            학교/학급
+            <input id="campaignName" value="새별중학교 2학년 3반" />
+          </label>
+          <label>
+            예산 항목
+            <input id="budgetName" value="학급운영비 2026-1차" />
+          </label>
+          <label>
+            사용 마감일
+            <input id="deadlineDate" type="date" />
+          </label>
+          <label>
+            상품권
+            <select id="voucherType">
+              <option>CU 모바일 금액권</option>
+              <option>GS25 모바일 금액권</option>
+              <option>세븐일레븐 모바일 금액권</option>
+              <option>편의점 통합 금액권</option>
+            </select>
+          </label>
+        </section>
+
+        <section id="dashboard" class="summary-grid" aria-label="핵심 지표">
+          <article class="metric">
+            <span>절감 예상</span>
+            <strong id="savedTime">0분</strong>
+            <small id="savedSub">명렬표 기준</small>
+          </article>
+          <article class="metric">
+            <span>발송 준비</span>
+            <strong><span id="readyCount">0</span>/<span id="totalCount">0</span>명</strong>
+            <small id="readySub">검증 가능한 연락처</small>
+          </article>
+          <article class="metric warning">
+            <span>회수 가능</span>
+            <strong id="unusedBudget">0원</strong>
+            <small id="deadlineHint">마감일 기준</small>
+          </article>
+          <article class="metric">
+            <span>정산 상태</span>
+            <strong id="docCount">3종 생성 가능</strong>
+            <small id="settlementSub">견적·품의·지출결의</small>
+          </article>
+        </section>
+
+        <section class="workflow" aria-label="업무 진행 단계">
+          <div class="flow-step" data-step="roster">
+            <span class="step-dot">1</span>
+            <strong>명렬표</strong>
+            <small id="stepRoster">0명 로드</small>
+          </div>
+          <div class="flow-step" data-step="send">
+            <span class="step-dot">2</span>
+            <strong>발송</strong>
+            <small id="stepSend">0건 완료</small>
+          </div>
+          <div class="flow-step" data-step="recall">
+            <span class="step-dot">3</span>
+            <strong>리콜</strong>
+            <small id="stepRecall">0건 대기</small>
+          </div>
+          <div class="flow-step" data-step="docs">
+            <span class="step-dot">4</span>
+            <strong>증빙</strong>
+            <small id="stepDocs">최신</small>
+          </div>
+          <div class="next-action">
+            <span>다음 처리</span>
+            <strong id="nextActionTitle">명렬표 확인</strong>
+            <button class="text-button" id="nextActionBtn">바로 실행</button>
+          </div>
+        </section>
+
+        <section class="teacher-ops" id="guide" aria-label="현장 사용 안내">
+          <article class="work-panel field-card">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">Field mode</p>
+                <h2>교사용 로컬 운영 모드</h2>
+              </div>
+              <span class="health-pill warn">브라우저 저장</span>
+            </div>
+            <p class="microcopy">
+              이 버전은 학생 정보를 외부 서버로 전송하지 않고 현재 브라우저에 저장합니다. 실제 문자·알림톡 발송은 실발송용 CSV를 내려받아 학교가 사용하는 발송 도구에 업로드하세요.
+            </p>
+          </article>
+
+          <article class="work-panel field-card">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">Before sending</p>
+                <h2>실발송 전 체크</h2>
+              </div>
+              <span class="readiness-score" id="teacherReadyScore">0%</span>
+            </div>
+            <div class="checklist compact-list" id="teacherChecklist">
+              <label><input type="checkbox" data-teacher-check="phoneVerified" /> 번호확인 학생 0명</label>
+              <label><input type="checkbox" data-teacher-check="budgetConfirmed" /> 1인 금액과 총액 확인</label>
+              <label><input type="checkbox" data-teacher-check="privacyNotice" /> 개인정보 보관·삭제 안내 확인</label>
+              <label><input type="checkbox" data-teacher-check="adminDocs" /> 행정실 제출 증빙 생성</label>
+            </div>
+          </article>
+
+          <article class="work-panel field-card">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">Export pack</p>
+                <h2>현장 사용 파일</h2>
+              </div>
+            </div>
+            <div class="package-actions">
+              <button class="secondary-button strong" id="downloadMessageCsvBtn">실발송용 CSV</button>
+              <button class="secondary-button" id="downloadTeacherGuideBtn">교사용 안내서</button>
+              <button class="secondary-button" id="copyPrivacyNoticeBtn">개인정보 안내 복사</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="workspace">
+          <div class="work-panel roster-panel" id="roster">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Roster & voucher</p>
+                <h2>명렬표 발송표</h2>
+              </div>
+              <div class="panel-actions">
+                <button class="secondary-button" id="addStudentBtn">학생 추가</button>
+                <button class="secondary-button" id="sampleCsvBtn">샘플 CSV</button>
+                <button class="secondary-button" id="backupDataBtn">백업</button>
+                <label class="file-trigger">
+                  <input id="restoreInput" type="file" accept=".json" />
+                  <span>↥</span>복원
+                </label>
+                <label class="file-trigger">
+                  <input id="rosterInput" type="file" accept=".csv,.xlsx,.xls" />
+                  <span>⇪</span>명렬표 선택
+                </label>
+              </div>
+            </div>
+
+            <div class="upload-zone" id="uploadZone">
+              <div class="sheet-visual" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div>
+                <strong id="uploadTitle">샘플 명렬표 로드됨</strong>
+                <p id="uploadMeta">8명 · 번호확인 1명 · CSV 드래그 업로드 지원</p>
+              </div>
+            </div>
+
+            <div class="splitter">
+              <label>
+                상금 총액
+                <input id="totalPrize" type="number" value="160000" min="0" step="1000" />
+              </label>
+              <label>
+                대상 인원
+                <input id="studentCount" type="number" value="0" min="1" step="1" readonly />
+              </label>
+              <div class="split-result">
+                <span>1인 금액권</span>
+                <strong id="splitAmount">0원</strong>
+                <small id="splitRemainder">잔여 0원</small>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <label class="search-box">
+                <span>검색</span>
+                <input id="studentSearch" type="search" placeholder="학생명, 반, 전화번호, 바코드" />
+              </label>
+              <div class="toolbar-actions">
+                <div class="segmented" role="group" aria-label="상태 필터">
+                  <button class="active" data-filter="all">전체</button>
+                  <button data-filter="ready">준비</button>
+                  <button data-filter="sent">발송</button>
+                  <button data-filter="unused">미사용</button>
+                  <button data-filter="recalled">회수</button>
+                  <button data-filter="refunded">환불</button>
+                </div>
+                <button class="secondary-button" id="downloadSendCsvBtn">발송표 CSV</button>
+                <button class="secondary-button strong" id="downloadMessageCsvBtnInline">실발송용 CSV</button>
+                <button class="secondary-button danger" id="clearPersonalDataBtn">개인정보 삭제</button>
+              </div>
+            </div>
+
+            <div class="student-table" role="table" aria-label="학생별 발송 현황">
+              <div class="table-row table-head" role="row">
+                <span>학생</span>
+                <span>쿠폰/바코드</span>
+                <span>상태</span>
+                <span>처리</span>
+              </div>
+              <div id="studentRows"></div>
+            </div>
+          </div>
+
+          <div class="side-stack">
+            <section class="work-panel recall-panel" id="recall">
+              <div class="panel-heading compact">
+                <div>
+                  <p class="eyebrow">Budget recall</p>
+                  <h2>리콜 큐</h2>
+                </div>
+                <span class="health-pill" id="riskBadge">정상</span>
+              </div>
+
+              <div class="coupon-card">
+                <div>
+                  <span>미사용 쿠폰</span>
+                  <strong id="couponSummary">0건 · 0원</strong>
+                </div>
+                <div class="barcode" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+
+              <div class="recall-actions">
+                <button class="secondary-button" id="markUnusedBtn">미사용 처리</button>
+                <button class="secondary-button strong" id="recallBtn">회수 실행</button>
+                <button class="secondary-button" id="reassignBtn">재발송</button>
+                <button class="secondary-button" id="refundBtn">환불</button>
+              </div>
+            </section>
+
+            <section class="work-panel doc-panel" id="docs">
+              <div class="panel-heading compact">
+                <div>
+                  <p class="eyebrow">Edufine evidence</p>
+                  <h2>증빙함</h2>
+                </div>
+                <button class="icon-button" title="증빙 새로고침" aria-label="증빙 새로고침" id="refreshDocs">↻</button>
+              </div>
+              <div class="doc-preview" aria-label="자동 생성 서류 미리보기">
+                <div class="doc-paper">
+                  <span class="doc-line wide"></span>
+                  <span class="doc-line"></span>
+                  <span class="doc-line short"></span>
+                  <div class="stamp">승인</div>
+                </div>
+                <div class="doc-list">
+                  <button data-doc="quote">견적서 HTML</button>
+                  <button data-doc="proposal">품의서 HTML</button>
+                  <button data-doc="expense">지출결의서 HTML</button>
+                  <button data-doc="bundle">증빙 묶음 CSV</button>
+                </div>
+              </div>
+              <p class="microcopy" id="docStatus">발송 대상과 잔액 회수 내역이 증빙 데이터에 반영됩니다.</p>
+            </section>
+
+            <section class="work-panel log-panel">
+              <div class="panel-heading compact">
+                <div>
+                  <p class="eyebrow">Audit trail</p>
+                  <h2>처리 기록</h2>
+                </div>
+              </div>
+              <div class="activity-log" id="activityLog" aria-live="polite"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="business-grid" id="business" aria-label="사업성 검토">
+          <article class="work-panel business-panel">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">Revenue model</p>
+                <h2>도입 단가와 매출 추정</h2>
+              </div>
+              <span class="health-pill" id="businessHealth">파일럿 가능</span>
+            </div>
+            <div class="business-controls">
+              <label>
+                도입 학교
+                <input id="schoolCount" type="number" min="1" step="1" value="12" />
+              </label>
+              <label>
+                학교당 월 캠페인
+                <input id="campaignsPerMonth" type="number" min="1" step="1" value="3" />
+              </label>
+              <label>
+                월 구독료
+                <input id="monthlyPlatformFee" type="number" min="0" step="10000" value="79000" />
+              </label>
+              <label>
+                정산 수수료율
+                <input id="settlementFeeRate" type="number" min="0" max="10" step="0.1" value="1.8" />
+              </label>
+            </div>
+            <div class="business-metrics">
+              <div>
+                <span>예상 MRR</span>
+                <strong id="expectedMrr">0원</strong>
+              </div>
+              <div>
+                <span>예상 ARR</span>
+                <strong id="expectedArr">0원</strong>
+              </div>
+              <div>
+                <span>학교당 월 절감</span>
+                <strong id="schoolMonthlyValue">0원</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-panel readiness-panel">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">Go-to-school checklist</p>
+                <h2>학교 도입 준비도</h2>
+              </div>
+              <span class="readiness-score" id="readinessScore">0%</span>
+            </div>
+            <div class="checklist" id="businessChecklist">
+              <label><input type="checkbox" data-check="privacyDpa" /> 개인정보 처리위탁 계약서</label>
+              <label><input type="checkbox" data-check="taxInvoice" /> 세금계산서·사업자 증빙</label>
+              <label><input type="checkbox" data-check="quotePack" /> 견적서·비교견적·품의 패키지</label>
+              <label><input type="checkbox" data-check="retentionPolicy" /> 쿠폰/학생정보 보관기간 정책</label>
+              <label><input type="checkbox" data-check="schoolPilot" /> 4주 파일럿 운영안</label>
+              <label><input type="checkbox" data-check="supportSla" /> 교사/행정실 지원 SLA</label>
+            </div>
+          </article>
+
+          <article class="work-panel procurement-panel">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">Procurement pack</p>
+                <h2>도입 제안 패키지</h2>
+              </div>
+            </div>
+            <div class="procurement-copy">
+              <strong id="pilotHeadline">4주 파일럿으로 정산 리스크를 먼저 줄입니다.</strong>
+              <p id="pilotSummary">학급운영비 리워드 발송 1회, 증빙 3종, 미사용 잔액 리콜 리포트를 포함합니다.</p>
+            </div>
+            <div class="package-actions">
+              <button class="secondary-button strong" id="downloadPilotPackBtn">제안서 HTML</button>
+              <button class="secondary-button" id="downloadBusinessCsvBtn">사업성 CSV</button>
+              <button class="secondary-button" id="copyPilotTextBtn">제안문 복사</button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="modal-backdrop" id="studentModal" hidden>
+      <form class="modal-card" id="studentForm">
+        <div class="modal-heading">
+          <div>
+            <p class="eyebrow">Student record</p>
+            <h2 id="studentModalTitle">학생 추가</h2>
+          </div>
+          <button class="icon-button" type="button" id="closeStudentModal" aria-label="닫기">×</button>
+        </div>
+        <input id="studentEditId" type="hidden" />
+        <div class="modal-fields">
+          <label>
+            이름
+            <input id="studentNameInput" required />
+          </label>
+          <label>
+            학년반
+            <input id="studentRoomInput" placeholder="예: 2-3" />
+          </label>
+          <label>
+            휴대폰
+            <input id="studentPhoneInput" inputmode="numeric" placeholder="010-0000-0000" />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button class="secondary-button" type="button" id="cancelStudentModal">취소</button>
+          <button class="primary-button" type="submit">저장</button>
+        </div>
+      </form>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
