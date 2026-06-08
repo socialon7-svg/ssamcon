@@ -1293,4 +1293,18 @@ uploadZone.addEventListener("drop", (event) => {
   handleRosterFile(event.dataTransfer.files[0]);
 });
 
+const menuToggle = $("#menuToggle");
+const sidebar = $(".sidebar");
+menuToggle?.addEventListener("click", () => {
+  const isOpen = sidebar?.classList.toggle("open") || false;
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+$$(".nav-list a").forEach((link) => {
+  link.addEventListener("click", () => {
+    sidebar?.classList.remove("open");
+    menuToggle?.setAttribute("aria-expanded", "false");
+  });
+});
+
 render();

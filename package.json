@@ -1,0 +1,8 @@
+{
+  "name": "ssam-con",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node --check script.js && node scripts/build-check.mjs"
+  }
+}

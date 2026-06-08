@@ -4,10 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SSAM-CON | 학교 리워드 발송·정산 콘솔</title>
+    <meta
+      name="description"
+      content="SSAM-CON은 학교 리워드 발송, 미사용 쿠폰 회수, 정산 증빙을 한 화면에서 관리하는 교사용 콘솔입니다."
+    />
+    <meta property="og:title" content="SSAM-CON | 학교 리워드 정산 콘솔" />
+    <meta
+      property="og:description"
+      content="상품권 발송부터 미사용 회수와 정산 증빙까지, 선생님의 반복 업무를 줄입니다."
+    />
+    <meta property="og:type" content="website" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="app-shell">
+    <div class="app-shell" id="app">
       <aside class="sidebar" aria-label="SSAM-CON navigation">
         <div class="brand">
           <div class="brand-mark">SC</div>
@@ -34,6 +44,11 @@
 
       <main>
         <header class="topbar">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
           <div class="page-title">
             <p class="eyebrow" id="pageEyebrow">새별중학교 · 학급운영비</p>
             <h1>리워드 발송·정산 콘솔</h1>
@@ -44,6 +59,20 @@
             <button class="primary-button" id="sendAllBtn"><span>✓</span>발송표 확정</button>
           </div>
         </header>
+
+        <section class="intro-banner" aria-label="서비스 소개">
+          <div>
+            <span class="intro-badge">학교 맞춤형 리워드 정산 SaaS</span>
+            <h2>교사에겐 퇴근을, 학교엔 평화를, 행정실엔 신뢰를.</h2>
+            <p>
+              명렬표 기반 발송표, 실발송 CSV, 미사용 쿠폰 회수, 행정실 제출용 증빙까지 한 콘솔에서 정리합니다.
+            </p>
+          </div>
+          <div class="intro-actions">
+            <a class="intro-link primary" href="#roster">명렬표부터 시작</a>
+            <a class="intro-link" href="#docs">증빙 확인</a>
+          </div>
+        </section>
 
         <section class="campaign-strip" aria-label="캠페인 설정">
           <label>
@@ -391,6 +420,21 @@
         </section>
       </main>
     </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <strong>SSAM-CON</strong>
+          <span>학교 리워드 발송·회수·정산 자동화 콘솔</span>
+        </div>
+        <div class="footer-links" aria-label="서비스 링크">
+          <a href="#guide">개인정보 운영 안내</a>
+          <a href="#business">도입 제안</a>
+          <a href="mailto:contact@ssamcon.kr">문의하기</a>
+        </div>
+        <p class="footer-copy">© 2026 SSAM-CON. 교사용 파일럿 운영 데모.</p>
+      </div>
+    </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
